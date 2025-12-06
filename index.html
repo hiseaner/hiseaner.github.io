@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>精品软件库 | 绿色软件下载中心</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* 基础样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3a0ca3;
+            --accent-color: #4cc9f0;
+            --dark-color: #1a1a2e;
+            --light-color: #f8f9fa;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+        }
+        
+        body {
+            font-family: 'Poppins', 'Noto Sans SC', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7ff;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 导航栏样式 */
+        header {
+            background-color: rgba(255, 255, 255, 0.97);
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-color);
+        }
+        
+        .logo-text span {
+            color: var(--primary-color);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background-color: var(--primary-color);
+            bottom: -8px;
+            left: 0;
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.8rem;
+            color: var(--dark-color);
+            cursor: pointer;
+        }
+        
+        /* 英雄区域样式 */
+        .hero {
+            padding: 180px 0 100px;
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.9) 0%, rgba(58, 12, 163, 0.9) 100%), url('https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .search-box {
+            max-width: 600px;
+            margin: 40px auto 0;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 18px 25px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .search-box input:focus {
+            outline: none;
+        }
+        
+        .search-box button {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .search-box button:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        /* 分类区域样式 */
+        .categories {
+            padding: 100px 0 70px;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 20px auto 0;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .category-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+            border-color: var(--primary-color);
+        }
+        
+        .category-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .category-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        .category-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        /* 热门软件区域样式 */
+        .featured-software {
+            padding: 100px 0;
+            background-color: #f5f7ff;
+        }
+        
+        .software-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tab-btn {
+            padding: 12px 30px;
+            background-color: white;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 0 5px;
+        }
+        
+        .tab-btn.active, .tab-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .software-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            display: none;
+        }
+        
+        .software-grid.active {
+            display: grid;
+        }
+        
+        .software-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+        
+        .software-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .software-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .software-content {
+            padding: 25px;
+        }
+        
+        .software-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .badge-green {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: var(--success-color);
+        }
+        
+        .badge-blue {
+            background-color: rgba(67, 97, 238, 0.2);
+            color: var(--primary-color);
+        }
+        
+        .badge-orange {
+            background-color: rgba(243, 156, 18, 0.2);
+            color: var(--warning-color);
+        }
+        
+        .badge-red {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: var(--danger-color);
+        }
+        
+        .software-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        
+        .software-content p {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        
+        .software-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        .download-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .baidu-btn {
+            background-color: #2932e1;
+            color: white;
+        }
+        
+        .baidu-btn:hover {
+            background-color: #1a22c4;
+        }
+        
+        .quark-btn {
+            background-color: #00aaff;
+            color: white;
+        }
+        
+        .quark-btn:hover {
+            background-color: #0088cc;
+        }
+        
+        .aliyun-btn {
+            background-color: #ff6a00;
+            color: white;
+        }
+        
+        .aliyun-btn:hover {
+            background-color: #e55a00;
+        }
+        
+        /* 网盘推荐区域样式 */
+        .cloud-drives {
+            padding: 100px 0;
+            background-color: white;
+        }
+        
+        .drives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .drive-card {
+            background: linear-gradient(135deg, #f5f7ff 0%, #e3e6ff 100%);
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .drive-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+        }
+        
+        .drive-icon {
+            font-size: 4rem;
+            margin-bottom: 25px;
+        }
+        
+        .baidu-icon {
+            color: #2932e1;
+        }
+        
+        .quark-icon {
+            color: #00aaff;
+        }
+        
+        .aliyun-icon {
+            color: #ff6a00;
+        }
+        
+        .drive-card h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        .drive-card p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+        
+        .drive-features {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+        
+        .drive-features li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .drive-features i {
+            color: var(--success-color);
+            margin-right: 10px;
+        }
+        
+        /* 必备工具区域样式 */
+        .essential-tools {
+            padding: 100px 0;
+            background-color: #f5f7ff;
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .tool-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .tool-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .tool-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-right: 20px;
+        }
+        
+        .tool-header h3 {
+            font-size: 1.6rem;
+            color: var(--dark-color);
+        }
+        
+        .tool-card p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+        
+        /* 页脚样式 */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 80px 0 30px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo span {
+            color: var(--primary-color);
+        }
+        
+        .footer-about p {
+            color: #aaa;
+            margin-bottom: 25px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+        
+        .footer-heading {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: white;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        .disclaimer {
+            font-size: 0.85rem;
+            color: #888;
+            margin-top: 20px;
+            text-align: center;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .drives-grid, .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                transform: translateY(-150%);
+                transition: transform 0.5s;
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .software-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .search-box input {
+                padding: 15px 20px;
+                font-size: 1rem;
+            }
+            
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tab-btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .download-btn {
+                min-width: 100%;
+                margin-bottom: 10px;
+            }
+        }
+        
+        /* 动画效果 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.5s, transform 0.5s;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-download logo-icon"></i>
+                <div class="logo-text">精品<span>软件库</span></div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#categories">软件分类</a></li>
+                <li><a href="#featured">热门软件</a></li>
+                <li><a href="#cloud">网盘推荐</a></li>
+                <li><a href="#tools">必备工具</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>发现最好的软件，提升工作效率</h1>
+            <p>我们收集并分享最热门、最实用、最绿色的软件，提供多个网盘下载链接，确保您能快速获取所需工具。</p>
+            <div class="search-box">
+                <input type="text" placeholder="搜索软件名称，如：Photoshop、Office、Chrome...">
+                <button><i class="fas fa-search"></i> 搜索软件</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 分类区域 -->
+    <section id="categories" class="categories">
+        <div class="container">
+            <div class="section-title">
+                <h2>软件分类</h2>
+                <p>根据您的需求选择软件类别，我们提供安全可靠的下载链接</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card fade-in">
+                    <i class="fas fa-desktop category-icon"></i>
+                    <h3>系统工具</h3>
+                    <p>系统优化、清理、驱动管理等必备工具</p>
+                    <span class="badge-green">42个软件</span>
+                </div>
+                <div class="category-card fade-in">
+                    <i class="fas fa-file-alt category-icon"></i>
+                    <h3>办公学习</h3>
+                    <p>办公套件、PDF工具、笔记软件等</p>
+                    <span class="badge-blue">28个软件</span>
+                </div>
+                <div class="category-card fade-in">
+                    <i class="fas fa-paint-brush category-icon"></i>
+                    <h3>图形设计</h3>
+                    <p>图像处理、矢量设计、3D建模软件</p>
+                    <span class="badge-orange">35个软件</span>
+                </div>
+                <div class="category-card fade-in">
+                    <i class="fas fa-film category-icon"></i>
+                    <h3>媒体影音</h3>
+                    <p>视频播放、音频处理、剪辑转换工具</p>
+                    <span class="badge-red">31个软件</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 热门软件区域 -->
+    <section id="featured" class="featured-software">
+        <div class="container">
+            <div class="section-title">
+                <h2>热门软件推荐</h2>
+                <p>精选最受欢迎、最实用的软件，提供多网盘下载链接</p>
+            </div>
+            
+            <div class="software-tabs">
+                <button class="tab-btn active" data-tab="popular">最流行</button>
+                <button class="tab-btn" data-tab="green">绿色软件</button>
+                <button class="tab-btn" data-tab="essential">必备软件</button>
+                <button class="tab-btn" data-tab="new">最新发布</button>
+            </div>
+            
+            <!-- 最流行软件 -->
+            <div id="popular" class="software-grid active">
+                <div class="software-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1169&q=80" alt="Adobe Photoshop" class="software-img">
+                    <div class="software-content">
+                        <span class="software-badge badge-blue">图形设计</span>
+                        <h3>Adobe Photoshop 2023</h3>
+                        <p>全球最著名的图像处理软件，提供强大的图像编辑和合成功能。</p>
+                        <div class="software-info">
+                            <span><i class="far fa-calendar"></i> 2023-10更新</span>
+                            <span><i class="far fa-hdd"></i> 2.5 GB</span>
+                            <span><i class="fas fa-star"></i> 4.9/5</span>
+                        </div>
+                        <div class="download-links">
+                            <a href="https://pan.baidu.com/s/1example_photoshop" target="_blank" class="download-btn baidu-btn"><i class="fas fa-cloud-download-alt"></i> 百度网盘</a>
+                            <a href="https://pan.quark.cn/s/example_photoshop" target="_blank" class="download-btn quark-btn"><i class="fas fa-cloud-download-alt"></i> 夸克网盘</a>
+                            <a href="https://www.aliyundrive.com/s/example_photoshop" target="_blank" class="download-btn aliyun-btn"><i class="fas fa-cloud-download-alt"></i> 阿里云盘</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="software-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1142&q=80" alt="Office 2021" class="software-img">
+                    <div class="software-content">
+                        <span class="software-badge badge-green">办公软件</span>
+                        <h3>Microsoft Office 2021</h3>
+                        <p>微软办公套件最新版，包含Word、Excel、PowerPoint等全套工具。</p>
+                        <div class="software-info">
+                            <span><i class="far fa-calendar"></i> 2023-09更新</span>
+                            <span><i class="far fa-hdd"></i> 4.2 GB</span>
+                            <span><i class="fas fa-star"></i> 4.8/5</span>
+                        </div>
+                        <div class="download-links">
+                            <a href="https://pan.baidu.com/s/1example_office" target="_blank" class="download-btn baidu-btn"><i class="fas fa-cloud-download-alt"></i> 百度网盘</a>
+                            <a href="https://pan.quark.cn/s/example_office" target="_blank" class="download-btn quark-btn"><i class="fas fa-cloud-download-alt"></i> 夸克网盘</a>
+                            <a href="https://www.aliyundrive.com/s/example_office" target="_blank" class="download-btn aliyun-btn"><i class="fas fa-cloud-download-alt"></i> 阿里云盘</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="software-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Chrome浏览器" class="software-img">
+                    <div class="software-content">
+                        <span class="software-badge badge-orange">网络浏览</span>
+                        <h3>Google Chrome 最新版</h3>
+                        <p>全球最受欢迎的网页浏览器，速度快，安全性高，扩展丰富。</p>
+                        <div class="software-info">
+                            <span><i class="far fa-calendar"></i> 2023-11更新</span>
+                            <span><i class="far fa-hdd"></i> 85 MB</span>
+                            <span><i class="fas fa-star"></i> 4.7/5</span>
+                        </div>
+                        <div class="download-links">
+                            <a href="https://pan.baidu.com/s/1example_chrome" target="_blank" class="download-btn baidu-btn"><i class="fas fa-cloud-download-alt"></i> 百度网盘</a>
+                            <a href="https://pan.quark.cn/s/example_chrome" target="_blank" class="download-btn quark-btn"><i class="fas fa-cloud-download-alt"></i> 夸克网盘</a>
+                            <a href="https://www.aliyundrive.com/s/example_chrome" target="_blank" class="download-btn aliyun-btn"><i class="fas fa-cloud-download-alt"></i> 阿里云盘</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 绿色软件 -->
+            <div id="green" class="software-grid">
+                <div class="software-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="7-Zip" class="software-img">
+                    <div class="software-content">
+                        <span class="software-badge badge-green">压缩工具</span>
+                        <h3>7-Zip 绿色版</h3>
+                        <p>免费开源压缩软件，支持多种格式，无需安装，解压即用。</p>
+                        <div class="software-info">
+                            <span><i class="far fa-calendar"></i> 2023-08更新</span>
+                            <span><i class="far fa-hdd"></i> 2.3 MB</span>
+                            <span><i class="fas fa-star"></i> 4.6/5</span>
+                        </div>
+                        <div class="download-links">
+                            <a href="https://pan.baidu.com/s/1example_7zip" target="_blank" class="download-btn baidu-btn"><i class="fas fa-cloud-download-alt"></i> 百度网盘</a>
+                            <a href="https://pan.quark.cn/s/example_7zip" target="_blank" class="download-btn quark-btn"><i class="fas fa-cloud-download-alt"></i> 夸克网盘</a>
+                            <a href="https://www.aliyundrive.com/s/example_7zip" target="_blank" class="download-btn aliyun-btn"><i class="fas fa-cloud-download-alt"></i> 阿里云盘</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="software-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1169&q=80" alt="PotPlayer" class="software-img">
+                    <div class="software-content">
+                        <span class="software-badge badge-blue">媒体播放</span>
+                        <h3>PotPlayer 绿色版</h3>
+                        <p>功能强大的多媒体播放器，支持几乎所有视频格式，无广告。</p>
+                        <div class="software-info">
+                            <span><i class="far fa-calendar"></i> 2023-10更新</span>
+                            <span><i class="far fa-hdd"></i> 45 MB</span>
+                            <span><i class="fas fa-star"></i> 4.8/5</span>
+                        </div>
+                        <div class="download-links">
+                            <a href="https://pan.baidu.com/s/1example_potplayer" target="_blank" class="download-btn baidu-btn"><i class="fas fa-cloud-download-alt"></i> 百度网盘</a>
+                            <a href="https://pan.quark.cn/s/example_potplayer" target="_blank" class="download-btn quark-btn"><i class="fas fa-cloud-download-alt"></i> 夸克网盘</a>
+                            <a href="https://www.aliyundrive.com/s/example_potplayer" target="_blank" class="download-btn aliyun-btn"><i class="fas fa-cloud-download-alt"></i> 阿里云盘</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="software-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1633356122103-5c8b6c5c0b0f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Everything" class="software-img">
+                    <div class="software-content">
+                        <span class="software-badge badge-orange">搜索工具</span>
+                        <h3>Everything 绿色版</h3>
+                        <p>极速文件搜索工具，秒搜电脑文件，无需安装，占用资源极少。</p>
+                        <div class="software-info">
+                            <span><i class="far fa-calendar"></i> 2023-09更新</span>
+                            <span><i class="far fa-hdd"></i> 1.8 MB</span>
+                            <span><i class="fas fa-star"></i> 4.9/5</span>
+                        </div>
+                        <div class="download-links">
+                            <a href="https://pan.baidu.com/s/1example_everything" target="_blank" class="download-btn baidu-btn"><i class="fas fa-cloud-download-alt"></i> 百度网盘</a>
+                            <a href="https://pan.quark.cn/s/example_everything" target="_blank" class="download-btn quark-btn"><i class="fas fa-cloud-download-alt"></i> 夸克网盘</a>
+                            <a href="https://www.aliyundrive.com/s/example_everything" target="_blank" class="download-btn aliyun-btn"><i class="fas fa-cloud-download-alt"></i> 阿里云盘</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 网盘推荐区域 -->
+    <section id="cloud" class="cloud-drives">
+        <div class="container">
+            <div class="section-title">
+                <h2>网盘下载推荐</h2>
+                <p>我们提供多个网盘下载链接，确保您能顺利获取所需软件</p>
+            </div>
+            <div class="drives-grid">
+                <div class="drive-card fade-in">
+                    <i class="fas fa-cloud drive-icon baidu-icon"></i>
+                    <h3>百度网盘</h3>
+                    <p>国内最流行的云存储服务，资源丰富，下载稳定</p>
+                    <ul class="drive-features">
+                        <li><i class="fas fa-check-circle"></i> 资源最丰富，软件齐全</li>
+                        <li><i class="fas fa-check-circle"></i> 下载速度稳定</li>
+                        <li><i class="fas fa-check-circle"></i> 支持大文件存储</li>
+                        <li><i class="fas fa-check-circle"></i> 手机电脑同步</li>
+                    </ul>
+                    <a href="https://pan.baidu.com" target="_blank" class="download-btn baidu-btn" style="display: block; text-align: center;">访问百度网盘</a>
+                </div>
+                
+                <div class="drive-card fade-in">
+                    <i class="fas fa-bolt drive-icon quark-icon"></i>
+                    <h3>夸克网盘</h3>
+                    <p>新兴网盘服务，下载速度快，免费空间大</p>
+                    <ul class="drive-features">
+                        <li><i class="fas fa-check-circle"></i> 下载速度极快</li>
+                        <li><i class="fas fa-check-circle"></i> 免费用户空间大</li>
+                        <li><i class="fas fa-check-circle"></i> 界面简洁易用</li>
+                        <li><i class="fas fa-check-circle"></i> 无广告干扰</li>
+                    </ul>
+                    <a href="https://pan.quark.cn" target="_blank" class="download-btn quark-btn" style="display: block; text-align: center;">访问夸克网盘</a>
+                </div>
+                
+                <div class="drive-card fade-in">
+                    <i class="fas fa-cloud-sun drive-icon aliyun-icon"></i>
+                    <h3>阿里云盘</h3>
+                    <p>阿里旗下云存储，下载不限速，体验优秀</p>
+                    <ul class="drive-features">
+                        <li><i class="fas fa-check-circle"></i> 下载不限速</li>
+                        <li><i class="fas fa-check-circle"></i> 安全性高</li>
+                        <li><i class="fas fa-check-circle"></i> 与阿里生态整合</li>
+                        <li><i class="fas fa-check-circle"></i> 长期稳定服务</li>
+                    </ul>
+                    <a href="https://www.aliyundrive.com" target="_blank" class="download-btn aliyun-btn" style="display: block; text-align: center;">访问阿里云盘</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 必备工具区域 -->
+    <section id="tools" class="essential-tools">
+        <div class="container">
+            <div class="section-title">
+                <h2>电脑必备工具</h2>
+                <p>每台电脑都应该安装的这些基础软件，提升使用体验</p>
+            </div>
+            <div class="tools-grid">
+                <div class="tool-card fade-in">
+                    <div class="tool-header">
+                        <i class="fas fa-shield-alt tool-icon"></i>
+                        <h3>安全防护</h3>
+                    </div>
+                    <p>火绒安全、Windows Defender、Malwarebytes等安全软件，保护电脑免受病毒和恶意软件侵害。</p>
+                    <a href="#featured" class="download-btn baidu-btn" style="display: inline-block;">查看安全软件</a>
+                </div>
+                
+                <div class="tool-card fade-in">
+                    <div class="tool-header">
+                        <i class="fas fa-tools tool-icon"></i>
+                        <h3>系统优化</h3>
+                    </div>
+                    <p>CCleaner、Dism++、Geek Uninstaller等系统优化工具，清理垃圾、卸载软件、优化系统性能。</p>
+                    <a href="#featured" class="download-btn quark-btn" style="display: inline-block;">查看优化工具</a>
+                </div>
+                
+                <div class="tool-card fade-in">
+                    <div class="tool-header">
+                        <i class="fas fa-file-archive tool-icon"></i>
+                        <h3>压缩解压</h3>
+                    </div>
+                    <p>Bandizip、WinRAR、7-Zip等压缩软件，支持多种格式，提高文件传输和存储效率。</p>
+                    <a href="#featured" class="download-btn aliyun-btn" style="display: inline-block;">查看压缩工具</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="footer-logo">精品<span>软件库</span></div>
+                    <p>我们致力于收集和分享最实用、最安全的软件资源，提供多网盘下载链接，方便用户获取所需工具。</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-weibo"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="footer-heading">软件分类</h3>
+                    <ul class="footer-links">
+                        <li><a href="#categories">系统工具</a></li>
+                        <li><a href="#categories">办公学习</a></li>
+                        <li><a href="#categories">图形设计</a></li>
+                        <li><a href="#categories">媒体影音</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-heading">快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">首页</a></li>
+                        <li><a href="#featured">热门软件</a></li>
+                        <li><a href="#cloud">网盘推荐</a></li>
+                        <li><a href="#tools">必备工具</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-heading">注意事项</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">下载说明</a></li>
+                        <li><a href="#">安装指南</a></li>
+                        <li><a href="#">常见问题</a></li>
+                        <li><a href="#">联系我们</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="disclaimer">
+                <p>免责声明：本网站提供的软件资源均来源于网络，仅供学习研究使用。请下载后24小时内删除，如果您喜欢该软件，请购买正版支持开发者。使用任何软件前请确保进行病毒扫描，本站不对任何下载的软件承担责任。</p>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 精品软件库. 保留所有权利. | 本网站为静态页面，托管于GitHub Pages</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 移动端菜单切换
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenu.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // 点击导航链接后关闭移动菜单
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenu.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // 软件分类切换
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const softwareGrids = document.querySelectorAll('.software-grid');
+        
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // 移除所有active类
+                tabBtns.forEach(b => b.classList.remove('active'));
+                softwareGrids.forEach(grid => grid.classList.remove('active'));
+                
+                // 添加active类到当前点击的按钮和对应的网格
+                btn.classList.add('active');
+                const tabId = btn.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+                
+                // 触发滚动动画
+                triggerFadeInAnimation();
+            });
+        });
+        
+        // 搜索功能
+        const searchInput = document.querySelector('.search-box input');
+        const searchButton = document.querySelector('.search-box button');
+        
+        searchButton.addEventListener('click', () => {
+            if(searchInput.value.trim() !== '') {
+                alert(`正在搜索: ${searchInput.value}\n这是一个演示功能，实际网站需要连接数据库。`);
+                searchInput.value = '';
+            }
+        });
+        
+        searchInput.addEventListener('keypress', (e) => {
+            if(e.key === 'Enter') {
+                searchButton.click();
+            }
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if(window.scrollY > 100) {
+                header.style.backgroundColor = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.backgroundColor = 'rgba(255, 255, 255, 0.97)';
+                header.style.boxShadow = '0 3px 15px rgba(0, 0, 0, 0.08)';
+            }
+            
+            // 触发滚动动画
+            triggerFadeInAnimation();
+        });
+        
+        // 滚动动画效果
+        function triggerFadeInAnimation() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if(elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+        
+        // 页面加载时触发一次动画
+        window.addEventListener('load', triggerFadeInAnimation);
+        
+        // 分类卡片点击事件
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const category = this.querySelector('h3').textContent;
+                alert(`即将显示${category}分类下的软件\n这是一个演示功能，实际网站会跳转到相应分类页面。`);
+            });
+        });
+    </script>
+</body>
+</html>
